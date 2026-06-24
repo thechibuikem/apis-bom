@@ -1,0 +1,40 @@
+plugins {
+    id 'java-platform'
+    id 'maven-publish'
+}
+
+group = 'jp.co.sony.csl.dcoes.apis'
+version = '3.0.0'
+
+ext {
+    vertxVersion     = '3.9.16'
+    junitVersion     = '4.13.2'
+    commonsIoVersion = '2.21.0'
+}
+
+javaPlatform {
+    allowDependencies()
+}
+
+dependencies {
+    constraints {
+        api "jp.co.sony.csl.dcoes.apis:apis-common:${version}"
+        api "io.vertx:vertx-core:${vertxVersion}"
+        api "io.vertx:vertx-mongo-client:${vertxVersion}"
+        api "io.vertx:vertx-hazelcast:${vertxVersion}"
+        api "io.vertx:vertx-unit:${vertxVersion}"
+        api "junit:junit:${junitVersion}"
+        api "commons-io:commons-io:${commonsIoVersion}"
+    }
+}
+
+publishing {
+    publications {
+        bom(MavenPublication) {
+            from components.javaPlatform
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
+}
